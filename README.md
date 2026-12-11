@@ -86,7 +86,17 @@ The output in `build/` is plain static files and works on any static host. Pages
 
 The site assumes it is served from the domain root. To serve it from a sub-path, set `paths.base` in `vite.config.ts`, wrap internal links in `resolve()` from `$app/paths`, and re-enable the `svelte/no-navigation-without-resolve` lint rule.
 
-A general workflow:
+### GitHub Pages (current setup)
+
+The site is published at **https://elseway-studio.github.io** by `.github/workflows/deploy.yml`. The repository is named `elseway-studio.github.io`, which makes it the organisation's root Pages site, so no base path is needed.
+
+- **Every push to `main`** runs lint, type-check and tests, builds the site and deploys it.
+- **Pull requests** run the same checks and build, without deploying.
+- **Manual runs** are available from the Actions tab (`workflow_dispatch`).
+- **Configuration** comes from repository variables (Settings → Secrets and variables → Actions → Variables) named like the environment variables above. `PUBLIC_SITE_URL` defaults to the Pages URL and `PUBLIC_GITHUB_URL` to the organisation; everything else is hidden until set.
+- **Pages source** must be set to "GitHub Actions" (Settings → Pages).
+
+### Other static hosts
 
 1. Set the environment variables above in the host's build settings.
 2. Build command `pnpm build`, output directory `build`.
@@ -94,10 +104,10 @@ A general workflow:
 
 ## Before launch
 
-- [ ] **Domain**: register it, then set `PUBLIC_SITE_URL` so canonical URLs and the sitemap are emitted.
+- [ ] **Custom domain (optional)**: the site already runs at https://elseway-studio.github.io. To move to your own domain, add it under Settings → Pages and set the `PUBLIC_SITE_URL` repository variable to match.
 - [ ] **Contact**: set `PUBLIC_CONTACT_EMAIL` to a monitored address.
-- [ ] **Profiles**: set `PUBLIC_GITHUB_URL` and any other real profiles.
-- [ ] **Privacy page**: name the hosting provider, link its privacy policy and state its log retention (search `TODO before launch` in `src/routes/privacy/+page.svelte`).
+- [ ] **Profiles**: set `PUBLIC_LINKEDIN_URL` / `PUBLIC_MASTODON_URL` repository variables for any real profiles.
+- [ ] **Privacy page**: name the hosting provider (GitHub Pages), link its privacy policy and state its log retention (search `TODO before launch` in `src/routes/privacy/+page.svelte`).
 - [ ] **Legal notice**: fill in the real entity details in `src/routes/legal/+page.svelte`, have them checked for your jurisdiction, remove `noindex`, remove `Disallow: /legal` from `src/routes/robots.txt/+server.ts`, add `/legal` to the sitemap and link it from the footer.
 - [ ] **Name clearance**: "Elseway Studio" is a working name. Check trademarks, company registries and domains in the markets you care about.
 - [ ] **Funding model**: the "Always free / Paid, when it costs us / Never" commitments on the site are public promises. Confirm they match how the studio will actually operate.

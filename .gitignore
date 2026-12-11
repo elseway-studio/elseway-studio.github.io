@@ -27,3 +27,6 @@ vite.config.ts.timestamp-*
 PRODUCT.md
 DESIGN.md
 .impeccable/
+
+# Editor settings
+.vscode/
